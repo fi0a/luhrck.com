@@ -424,13 +424,14 @@ body {
   }
   .chara,
   .chara-shadow {
-    /* The art runs from its horns (13% down the image) to its crop line (96.2%): that 83% spans the
-       area (plus whatever screen continues below the page), so the horns meet the links and only
-       the ahoge tucks up behind them. */
-    --ch: min(calc((100% + var(--under)) / 0.83), 150vw);
+    /* The art's lower 10% is its ragged edge (fur outlines tapering to the crop line), so the screen's
+       bottom edge falls at 90% down the image, where the art is still full width. From the horns
+       (13% down) to there, 77% of the art spans the area plus whatever screen continues below the
+       page: the horns meet the links and only the ahoge tucks up behind them. */
+    --ch: min(calc((100% + var(--under)) / 0.77), 160vw);
     left: 50%;
     top: auto;
-    bottom: calc(var(--ch) * -0.038 - var(--under)); /* crop line on the screen's bottom edge */
+    bottom: calc(var(--ch) * -0.1 - var(--under));
     height: var(--ch);
   }
   .chara { transform: translateX(-51%); }      /* centre the opaque art, not the image box */

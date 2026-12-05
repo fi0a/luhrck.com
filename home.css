@@ -1,0 +1,493 @@
+/* luhrck.com — home (namecard design 20-3, ported to the web)
+   Card proportions: 91 x 55 mm card = 910 x 550 units. On landscape screens every size below is
+   expressed in viewport height (550 units = 100vh), so the page reads like the card scaled up. */
+
+:root {
+  --vh: 1vh;
+  --under: 0px;   /* how far the screen continues below the page (iOS: behind the translucent toolbar) */
+  --edge: max(24px, 5.3vw, calc(env(safe-area-inset-left) + 16px)); /* card: 48 / 910 */
+  --ink: #16202b;
+  --slate: #29435c;
+  --gold: #f6c95f;
+  --ice: #a5c7da;
+  --mono: Menlo, ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  --sans: "Avenir Next", "Helvetica Neue", "Hiragino Sans", system-ui, sans-serif;
+  --mincho: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", YuMincho, "Noto Serif JP", "Noto Serif CJK JP", serif;
+}
+@supports (height: 1svh) {
+  :root { --vh: 1svh; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* Safari 26 tints the status-bar area with the page background colour (Chrome on Android uses
+     theme-color, set to the same value) */
+  background-color: #c7bd97;
+}
+/* The home page is a single screen: no scrolling. The body runs on under the iOS toolbar and is
+   the one clip for the whole page: everything inside it (background, vignette, art) paints down to
+   the physical bottom edge, and the art's sides are trimmed at the screen width. */
+.home-root,
+.home-root body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.home-root body { min-height: calc(var(--vh) * 100 + var(--under)); }
+
+body {
+  position: relative;
+  margin: 0;
+  color: #0f1822;
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* Static stand-in for the WebGL studio (shown before/without WebGL) */
+  background:
+    radial-gradient(ellipse 46% 28% at 50% -4%, rgba(246, 201, 95, 0.55), rgba(246, 201, 95, 0) 72%),
+    radial-gradient(ellipse 52% 25% at 50% 105%, rgba(165, 199, 218, 0.62), rgba(165, 199, 218, 0) 72%),
+    linear-gradient(180deg, #c8c4ad 0%, #b5bec6 34%, #adb8c2 66%, #a9bccb 100%);
+  background-attachment: fixed;
+}
+
+/* ===================== BACKGROUND (WebGL still) ===================== */
+/* Absolute over the whole page, not fixed: Safari 26 covers the status bar and toolbar areas with a
+   solid band whenever a fixed element touches the screen edge. */
+.bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+.bg-canvas.is-live { opacity: 1; }
+.no-webgl .bg-canvas { display: none; }
+
+/* ===================== STAGE ===================== */
+.stage {
+  --name: min(calc(var(--vh) * 11.6), 8.5vw, 96px); /* card: 64 / 550, capped for large screens */
+  --hud-w: clamp(256px, 18vw, 296px);
+  /* Approximate width of the name block: widest of the name line and the roles line */
+  --id-w: max(calc(var(--name) * 3.15), calc(var(--name) * 2.55 + 30px), calc(max(11px, var(--name) * 0.17) * 18.3));
+  --text-gap: max(16px, calc(var(--vh) * 2.6));
+  position: relative;
+  z-index: 1;
+  height: calc(var(--vh) * 100);
+  /* no overflow clip here: the art may run on below the stage; the body trims it (Safari treats
+     the per-axis "overflow: clip visible" as a full clip) */
+}
+
+.site-tag {
+  position: absolute;
+  top: max(20px, calc(env(safe-area-inset-top) + 14px));
+  left: var(--edge);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.2em;
+  color: rgba(41, 67, 92, 0.82);
+  z-index: 45;                                /* above the vignette and the iOS top fade */
+  user-select: none;
+}
+.site-tag::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), rgba(41, 67, 92, 0.5));
+}
+
+/* ===================== CHARACTER ===================== */
+/* Centred like the card, but pushed right just enough that the art clears the text column on
+   narrower landscape screens. The art's opaque left edge sits ~14.5% into the image beside the name
+   rows and ~11% beside the link rows; the push stops before the bow leaves the screen. */
+.chara-area {
+  --chara-w: calc(var(--vh) * 101.43);      /* 106.5vh tall x 1920 / 2016 */
+  --chara-x: min(
+    max(
+      50%,
+      calc(var(--edge) + var(--id-w) + var(--text-gap) + var(--chara-w) * 0.335),
+      calc(var(--edge) + var(--hud-w) + var(--text-gap) + var(--chara-w) * 0.37)
+    ),
+    calc(100% - var(--chara-w) * 0.42)
+  );
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.chara,
+.chara-shadow {
+  position: absolute;
+  left: var(--chara-x);
+  bottom: calc(var(--vh) * -8.7);           /* card: bottom -48 / 550 */
+  height: calc(var(--vh) * 106.5);          /* card: 586 / 550 */
+  aspect-ratio: 1920 / 2016;
+  pointer-events: none;
+}
+.chara {
+  transform: translateX(-48%);
+  z-index: 15;
+  isolation: isolate;
+}
+.chara__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(4px 3px 7px rgba(15, 31, 36, 0.065));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+/* Background-coloured light sampled onto the character (card: blurred bg overlay 11% + glaze 3.5%) */
+.chara__tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #e7d8a8 0%, #c6cac6 28%, #b3c0ca 60%, #a8c2d3 100%);
+  -webkit-mask: url("images/kushiro-960.webp") center / 100% 100% no-repeat;
+  mask: url("images/kushiro-960.webp") center / 100% 100% no-repeat;
+}
+.chara__tint--overlay { mix-blend-mode: overlay; opacity: 0.11; }
+.chara__tint--glaze { opacity: 0.035; }
+
+/* Soft diagonal cast shadow onto the frosted studio (card: +18px / +14px, skew -2deg, 14.5%) */
+.chara-shadow {
+  transform: translateX(-44.8%) translateY(2.4%) skewX(-2deg);
+  transform-origin: bottom center;
+  opacity: 0.145;
+  z-index: 11;
+}
+.chara-shadow img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: brightness(0) saturate(100%) invert(16%) sepia(18%) saturate(520%) hue-rotate(150deg) blur(calc(var(--vh) * 2.9));
+}
+
+/* Overhead sunlight wrapping over the character */
+.sun-wrap {
+  position: absolute;
+  top: calc(var(--vh) * -13);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--vh) * 109);
+  height: calc(var(--vh) * 27);
+  border-radius: 50%;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(246, 201, 95, 0.28) 0%, rgba(246, 201, 95, 0.1) 52%, transparent 78%);
+  filter: blur(calc(var(--vh) * 5.1));
+  mix-blend-mode: screen;
+  z-index: 22;
+  pointer-events: none;
+}
+
+.range-ticks {
+  position: absolute;
+  right: max(16px, 3.5vw);
+  top: 40%;
+  transform: translateY(-50%);
+  width: calc(var(--vh) * 4);
+  height: calc(var(--vh) * 40);
+  z-index: 26;
+  pointer-events: none;
+}
+.range-ticks line { vector-effect: non-scaling-stroke; }
+
+.vignette {
+  position: absolute;
+  inset: 0 0 calc(var(--under) * -1);
+  background: radial-gradient(ellipse 84% 82% at 50% 46%, transparent 50%, rgba(11, 22, 30, 0.15) 100%);
+  z-index: 40;
+  pointer-events: none;
+}
+
+/* ===================== LEFT COLUMN: IDENTITY + LINKS ===================== */
+/* The name sits at the card's height (214 / 550) when there is room; the spacer above it gives way
+   first on shorter screens, and the link panel stays anchored to the bottom-left corner. */
+.info {
+  position: absolute;
+  left: var(--edge);
+  top: calc(var(--vh) * 12);
+  bottom: calc(var(--vh) * 6.5);              /* card: 36 / 550 */
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.info::before {
+  content: "";
+  flex: 0 1 calc(var(--vh) * 26.9);           /* 12 + 26.9 = 38.9 (card: 214 / 550) */
+}
+
+/* ===================== IDENTITY ===================== */
+.identity {
+  flex: none;
+  margin-bottom: 24px;
+}
+.identity__name-line {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--name) * 0.234);
+  margin: 0;
+  font-weight: inherit;
+}
+.identity__name {
+  font-family: var(--mincho);
+  font-weight: 300;
+  font-size: var(--name);
+  line-height: 1.02;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  text-shadow: 0 1px 18px rgba(246, 250, 252, 0.62);
+}
+.period {
+  display: inline-block;
+  margin-left: -0.07em;
+  letter-spacing: 0;
+}
+.identity__fid {
+  font-family: var(--mono);
+  font-size: max(12px, calc(var(--name) * 0.2266));
+  letter-spacing: 0.22em;
+  color: var(--slate);
+  text-shadow: 0 1px 12px rgba(246, 250, 252, 0.62);
+}
+.identity__reading {
+  margin: calc(var(--name) * 0.14) 0 0;
+  padding-left: 2px;
+  font-family: var(--sans);
+  font-size: max(12px, calc(var(--name) * 0.2266));
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--slate);
+  text-shadow: 0 1px 12px rgba(246, 250, 252, 0.62);
+}
+.identity__roles {
+  margin: calc(var(--name) * 0.09) 0 0;
+  padding-left: 2px;
+  font-family: var(--sans);
+  font-size: max(11px, calc(var(--name) * 0.17));
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(41, 67, 92, 0.86);
+  text-shadow: 0 1px 12px rgba(246, 250, 252, 0.62);
+}
+.identity__tick {
+  margin-top: calc(var(--name) * 0.19);
+  width: calc(var(--name) * 0.84);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(15, 24, 34, 0.58), transparent);
+}
+
+/* ===================== LINKS: a quiet spec-sheet list, hairlines only ===================== */
+.hud {
+  position: relative;
+  flex: none;
+  margin-top: auto;
+  width: var(--hud-w);
+}
+.hud__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(15, 24, 34, 0.42);
+}
+.hud__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) auto;
+  grid-template-areas: "key val go";
+  align-items: baseline;
+  column-gap: 8px;
+  padding: 9px 2px 8px 0;
+  border-bottom: 1px solid rgba(41, 67, 92, 0.2);
+  color: inherit;
+  text-decoration: none;
+}
+.hud__row::after {                            /* gold hairline that draws in on hover */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), rgba(246, 201, 95, 0.15));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms ease;
+}
+.hud__key {
+  grid-area: key;
+  font: 600 9px/1.2 var(--mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(38, 64, 89, 0.72);
+}
+.hud__val {
+  grid-area: val;
+  font: 400 14px/1.25 var(--mono);
+  letter-spacing: 0.015em;
+  color: #17283a;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: transform 160ms ease, color 160ms ease;
+}
+.hud__go {
+  grid-area: go;
+  font: 400 11px/1 var(--mono);
+  color: var(--slate);
+  opacity: 0.35;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+.hud__row:hover::after,
+.hud__row:focus-visible::after { transform: scaleX(1); }
+.hud__row:hover .hud__val,
+.hud__row:focus-visible .hud__val { transform: translateX(2px); color: #0b141e; }
+.hud__row:hover .hud__go,
+.hud__row:focus-visible .hud__go { opacity: 0.9; transform: translate(1px, -1px); }
+.hud__row:focus-visible,
+.hud__guideline:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.hud__guideline {
+  display: inline-block;
+  margin-top: 11px;
+  font: 500 10px/1.4 var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--slate);
+  text-decoration: underline;
+  text-decoration-color: rgba(41, 67, 92, 0.4);
+  text-underline-offset: 3px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+.hud__guideline:hover { color: #0b141e; text-decoration-color: var(--gold); }
+
+/* Short landscape screens (phones held sideways): one line per link so the column fits */
+@media (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  .info { top: calc(var(--vh) * 12 + 8px); bottom: max(14px, calc(var(--vh) * 5)); }
+  .identity { margin-bottom: 14px; }
+  .stage { --hud-w: 256px; }
+  .hud__row { grid-template-columns: 76px minmax(0, 1fr) auto; padding: 5px 2px 4px 0; }
+  .hud__val { font-size: 12.5px; }
+  .hud__key { font-size: 8.5px; letter-spacing: 0.2em; }
+  .hud__guideline { margin-top: 7px; }
+}
+
+/* ===================== PORTRAIT / PHONES ===================== */
+/* Stacked: name, then links, then the character filling the rest of the screen. The art's lower
+   edge sits right on the bottom of the screen (nothing wasted below it, no floating crop line), and
+   its head reaches up to just under the links; spilling past the sides is fine. */
+@media (max-aspect-ratio: 1/1) {
+  .stage {
+    --name: clamp(40px, 13vw, 72px);
+    height: auto;
+    min-height: calc(var(--vh) * 100);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .info {
+    position: relative;
+    left: auto;
+    top: auto;
+    bottom: auto;
+    order: 1;
+    flex: none;
+    align-items: stretch;
+    padding: calc(var(--vh) * 10 + 12px) 16px 0 max(24px, calc(env(safe-area-inset-left) + 16px));
+  }
+  .info::before { display: none; }
+
+  .identity { margin-bottom: clamp(18px, calc(var(--vh) * 3), 32px); }
+
+  .hud {
+    margin-top: 0;
+    width: auto;
+    max-width: 440px;
+  }
+  .hud__row { padding: 8px 2px 7px 0; }
+  .hud__guideline { text-shadow: 0 1px 8px rgba(246, 250, 252, 0.9); }
+
+  .chara-area {
+    position: relative;
+    inset: auto;
+    order: 2;
+    flex: 1 0 auto;
+    min-height: 260px;
+  }
+  .chara,
+  .chara-shadow {
+    /* The art runs from its horns (13% down the image) to its crop line (96.2%): that 83% spans the
+       area (plus whatever screen continues below the page), so the horns meet the links and only
+       the ahoge tucks up behind them. */
+    --ch: min(calc((100% + var(--under)) / 0.83), 150vw);
+    left: 50%;
+    top: auto;
+    bottom: calc(var(--ch) * -0.038 - var(--under)); /* crop line on the screen's bottom edge */
+    height: var(--ch);
+  }
+  .chara { transform: translateX(-51%); }      /* centre the opaque art, not the image box */
+  .chara-shadow { transform: translateX(-47.8%) translateY(2.4%) skewX(-2deg); }
+  .chara-shadow img { filter: brightness(0) saturate(100%) invert(16%) sepia(18%) saturate(520%) hue-rotate(150deg) blur(14px); }
+
+  .sun-wrap {
+    width: 150vw;
+    height: calc(var(--vh) * 20);
+    top: calc(var(--vh) * -9);
+  }
+
+  /* In the flow just before .info, taking no space, level with the name */
+  .range-ticks {
+    --ticks-h: clamp(96px, calc(var(--vh) * 14), 150px);
+    position: relative;
+    order: 1;
+    flex: none;
+    align-self: flex-end;
+    top: calc(var(--vh) * 10 + 12px);
+    right: auto;
+    transform: none;
+    width: calc(var(--vh) * 2.2);
+    height: var(--ticks-h);
+    margin: 0 12px calc(var(--ticks-h) * -1) 0;
+  }
+}
+
+/* Short portrait phones (e.g. iPhone SE): tighter rows so the character keeps more room */
+@media (max-aspect-ratio: 1/1) and (max-height: 720px) {
+  .info { padding-top: calc(var(--vh) * 9 + 10px); }
+  .range-ticks { top: calc(var(--vh) * 9 + 10px); }
+  .hud__row { padding-top: 6px; padding-bottom: 5px; }
+  .hud__guideline { margin-top: 8px; }
+}
+
+/* iOS Safari. The page is laid out for the height left above the expanded toolbar (svh), but the
+   screen goes on behind the translucent toolbar and home indicator (~96pt on iOS 26). The
+   background, vignette and art are drawn that far further down so nothing stops short of the
+   physical bottom edge. At the top, the page fades into the flat status-bar colour so there is no
+   seam between the two. */
+@supports (-webkit-touch-callout: none) {
+  :root { --under: 108px; }
+  .stage::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: clamp(48px, calc(var(--vh) * 8), 80px);
+    background: linear-gradient(180deg, #c7bd97 0%, rgba(199, 189, 151, 0.72) 30%, rgba(199, 189, 151, 0.3) 65%, rgba(199, 189, 151, 0) 100%);
+    z-index: 41;                              /* over the vignette, so the top row is exactly the bar colour */
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-canvas { transition: none; }
+  .hud__row::after, .hud__val, .hud__go, .hud__guideline { transition: none; }
+}

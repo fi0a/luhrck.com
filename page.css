@@ -1,0 +1,153 @@
+/* luhrck.com — inner pages
+   Loaded after home.css, which supplies the tokens, the studio background, the site tag and the
+   hairline link rows (.hud__list / .hud__row). This file only lays out a document page. */
+
+.doc-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(max(20px, calc(env(safe-area-inset-top) + 14px)) + clamp(56px, 10vh, 96px)) var(--edge) 56px;
+}
+.doc-page .site-tag {
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+.doc-page .site-tag:hover { color: var(--ink); }
+
+.doc { max-width: 1040px; }
+
+/* ---------- heading (mirrors the home identity block) ---------- */
+.doc__title {
+  margin: 0;
+  font-family: var(--mincho);
+  font-weight: 300;
+  font-size: clamp(30px, 4.4vw, 54px);
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  text-shadow: 0 1px 18px rgba(246, 250, 252, 0.62);
+}
+.doc__title-en {
+  margin: 14px 0 0;
+  padding-left: 2px;
+  font: 600 clamp(11px, 1.05vw, 13px)/1.3 var(--sans);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--slate);
+  text-shadow: 0 1px 12px rgba(246, 250, 252, 0.62);
+}
+.doc__tick {
+  margin-top: 22px;
+  width: 64px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(15, 24, 34, 0.58), transparent);
+}
+
+.doc__license {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 34px;
+  font: 500 10.5px/1 var(--mono);
+  letter-spacing: 0.14em;
+  color: var(--slate);
+  text-decoration: none;
+}
+.doc__license img {
+  display: block;
+  width: 68px;
+  height: auto;
+  opacity: 0.8;
+  transition: opacity 160ms ease;
+}
+.doc__license:hover img { opacity: 1; }
+.doc__license:hover .doc__license-text { color: var(--ink); }
+.doc__license-go { opacity: 0.45; }
+
+/* ---------- body: Japanese and English side by side on wide screens ---------- */
+.doc__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  margin-top: 36px;
+}
+.doc__lang {
+  border-top: 1px solid rgba(15, 24, 34, 0.42);
+  padding-top: 16px;
+}
+.doc__lang p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: #1d2c3b;
+  text-shadow: 0 1px 12px rgba(246, 250, 252, 0.55);
+}
+.doc__lang[lang="en"] p { line-height: 1.75; }
+.doc__lang p + p { margin-top: 10px; }
+.doc__lang .doc__label {
+  margin: 0 0 18px;
+  font: 600 9px/1.2 var(--mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(38, 64, 89, 0.72);
+  text-shadow: none;
+}
+.doc__lang .doc__lead {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.doc__sub {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 30px 0 12px;
+  font: 600 13px/1.4 var(--sans);
+  letter-spacing: 0.06em;
+  color: var(--slate);
+}
+.doc__sub::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 1px;
+  background: var(--gold);
+}
+
+@media (min-width: 860px) {
+  .doc__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+  .doc__lang:first-child { padding-right: 44px; }
+  .doc__lang + .doc__lang {
+    padding-left: 44px;
+    border-left: 1px solid rgba(41, 67, 92, 0.18);
+  }
+}
+
+/* ---------- footer ---------- */
+.doc__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 52px;
+}
+.doc__contact { width: min(100%, 320px); }
+.doc__back {
+  font: 500 10px/1.4 var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--slate);
+  text-decoration: underline;
+  text-decoration-color: rgba(41, 67, 92, 0.4);
+  text-underline-offset: 3px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+.doc__back:hover { color: #0b141e; text-decoration-color: var(--gold); }
+.doc__license:focus-visible,
+.doc__back:focus-visible,
+.doc-page .site-tag:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.doc__lang[lang="ja"] .doc__label { font-size: 10px; letter-spacing: 0.3em; }

@@ -1,79 +1,124 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" class="home-root">
   <head>
     <meta charset="utf-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#c7bd97" />
     <title>luhrck.com</title>
-    <link rel="preload" href="images/luhrck_thinking_bg_circle.png" as="image" />
-    <link rel="stylesheet" href="./style.css" />
+    <link
+      rel="preload"
+      as="image"
+      href="images/kushiro-1920.webp"
+      imagesrcset="images/kushiro-960.webp 960w, images/kushiro-1920.webp 1920w"
+      imagesizes="(max-aspect-ratio: 1/1) 115vw, 101svh"
+    />
+    <link rel="stylesheet" href="./home.css" />
+    <script src="./home.js" defer></script>
   </head>
-  <body>
-    <header class="site-header" role="banner">
-      <h1 class="site-header__title" aria-label="luhrck.com">luhrck.com</h1>
-      <div class="site-header__divider" aria-hidden="true"></div>
-    </header>
+  <body class="home">
+    <canvas class="bg-canvas" aria-hidden="true"></canvas>
 
-    <main id="main" class="container" role="main">
-      <section class="profile" aria-labelledby="profile-heading">
+    <div class="stage">
+      <p class="site-tag" aria-label="luhrck.com">luhrck.com</p>
+
+      <!-- Character, its soft cast shadow, and a whisper of background-coloured light on it -->
+      <div class="chara-area">
+      <div class="chara-shadow" aria-hidden="true">
         <img
-          class="profile__avatar"
-          src="images/luhrck_thinking_bg_circle.png"
-          alt="icon"
-          width="192"
-          height="192"
-          loading="eager"
+          src="images/kushiro-960.webp"
+          alt=""
+          width="960"
+          height="1008"
           decoding="async"
-          fetchpriority="high"
         />
-        <div>
-          <h2 id="profile-heading" class="profile__name">Kushiro. / 久代.</h2>
-          <p class="profile__aka" aria-label="aka">a.k.a. フィッド</p>
-        </div>
-        <p class="profile__roles" aria-label="profile">Photos / Ilustration / Engineering</p>
-      </section>
+      </div>
+      <div class="chara">
+        <img
+          class="chara__img"
+          src="images/kushiro-1920.webp"
+          srcset="images/kushiro-960.webp 960w, images/kushiro-1920.webp 1920w"
+          sizes="(max-aspect-ratio: 1/1) 115vw, 101svh"
+          alt="ルルク（Luhrck）のイラスト"
+          width="1920"
+          height="2016"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="chara__tint chara__tint--overlay" aria-hidden="true"></div>
+        <div class="chara__tint chara__tint--glaze" aria-hidden="true"></div>
+      </div>
+      </div>
+      <div class="sun-wrap" aria-hidden="true"></div>
 
-      <section class="links" aria-labelledby="links-heading">
-        <h2 id="links-heading" class="sr-only">Link menu</h2>
-        <div class="links__wrap">
-          <nav class="group" aria-labelledby="sns-group">
-            <h3 id="sns-group" class="group__title">Social</h3>
-            <ul class="link-list">
-              <li class="link-list__item">
-                <a href="https://concrnt.world/luhrck.com" target="_blank" rel="noopener">
-                  Concrnt @luhrck.com
-                </a>
-              </li>
-              <li class="link-list__item">
-                <a href="https://twitter.com/Fi9c" target="_blank" rel="noopener">
-                  X @Fi9c
-                </a>
-              </li>
-              <li class="link-list__item">
-                <a href="https://www.pixiv.net/users/120135789" target="_blank" rel="noopener">
-                  pixiv
-                </a>
-              </li>
-              <li class="link-list__item">
-                <a href="https://bsky.app/profile/luhrck.com" target="_blank" rel="noopener">
-                  Bsky @luhrck.com
-                </a>
-              </li>
-              <li class="link-list__item">
-                <a href="https://fur.photos/Fi9c" target="_blank" rel="noopener">
-                  FurPhotos
-                </a>
-              </li>
-            </ul>
-            <a class="group__guideline-link" href="photos/guidelines.html">
-              Photo Usage Guidelines
+      <svg class="range-ticks" viewBox="0 0 22 220" aria-hidden="true">
+        <g stroke="#ffffff" stroke-width="1.1">
+          <line x1="8" y1="10" x2="22" y2="10" stroke-opacity="0.82" />
+          <line x1="14" y1="26" x2="22" y2="26" stroke-opacity="0.54" />
+          <line x1="14" y1="42" x2="22" y2="42" stroke-opacity="0.54" />
+          <line x1="14" y1="58" x2="22" y2="58" stroke-opacity="0.54" />
+          <line x1="4" y1="74" x2="22" y2="74" stroke-opacity="0.94" />
+          <line x1="14" y1="90" x2="22" y2="90" stroke-opacity="0.54" />
+          <line x1="14" y1="106" x2="22" y2="106" stroke-opacity="0.54" />
+          <line x1="14" y1="122" x2="22" y2="122" stroke-opacity="0.54" />
+          <line x1="4" y1="138" x2="22" y2="138" stroke-opacity="0.94" />
+          <line x1="14" y1="154" x2="22" y2="154" stroke-opacity="0.54" />
+          <line x1="14" y1="170" x2="22" y2="170" stroke-opacity="0.54" />
+          <line x1="14" y1="186" x2="22" y2="186" stroke-opacity="0.54" />
+          <line x1="8" y1="202" x2="22" y2="202" stroke-opacity="0.82" />
+        </g>
+      </svg>
+
+      <div class="info">
+      <header class="identity">
+        <h1 class="identity__name-line">
+          <span class="identity__name">久代<span class="period">.</span></span>
+          <span class="identity__fid">Fid</span>
+        </h1>
+        <p class="identity__reading">Kushiro</p>
+        <p class="identity__roles">Photos / Illustration / Engineering</p>
+        <div class="identity__tick" aria-hidden="true"></div>
+      </header>
+
+      <nav class="hud" aria-label="Links">
+        <ul class="hud__list">
+          <li>
+            <a class="hud__row" href="https://concrnt.world/luhrck.com" target="_blank" rel="noopener">
+              <span class="hud__key">Concrnt</span>
+              <span class="hud__val">@luhrck.com</span>
+              <span class="hud__go" aria-hidden="true">↗</span>
             </a>
-          </nav>
-        </div>
-      </section>
-    </main>
+          </li>
+          <li>
+            <a class="hud__row" href="https://twitter.com/Fi9c" target="_blank" rel="noopener">
+              <span class="hud__key">X</span>
+              <span class="hud__val">@Fi9c</span>
+              <span class="hud__go" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="hud__row" href="https://www.pixiv.net/users/120135789" target="_blank" rel="noopener">
+              <span class="hud__key">pixiv</span>
+              <span class="hud__val">users/120135789</span>
+              <span class="hud__go" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="hud__row" href="https://fur.photos/Fi9c" target="_blank" rel="noopener">
+              <span class="hud__key">FurPhotos</span>
+              <span class="hud__val">fur.photos/Fi9c</span>
+              <span class="hud__go" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+        <a class="hud__guideline" href="photos/guidelines.html">Photo Usage Guidelines →</a>
+      </nav>
+      </div>
+
+      <div class="vignette" aria-hidden="true"></div>
+    </div>
   </body>
 </html>

@@ -6,79 +6,80 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#c7bd97" />
     <title>Photo Guidelines | luhrck.com</title>
-    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../home.css" />
+    <link rel="stylesheet" href="../page.css" />
+    <script src="../home.js" defer></script>
   </head>
-  <body>
-    <header class="site-header" role="banner">
-      <a class="site-title" href="../index.html">
-        <h1 class="site-header__title" aria-label="luhrck.com">luhrck.com</h1>
-      </a>
-      <div class="site-header__divider" aria-hidden="true"></div>
-    </header>
+  <body class="doc-page">
+    <canvas class="bg-canvas" aria-hidden="true"></canvas>
 
-    <main id="main" class="container" role="main">
-      <article class="page" aria-labelledby="guideline-ja-heading">
-        <div class="page__license">
-          <a
-            href="https://creativecommons.org/licenses/by/4.0/"
-            target="_blank"
-            rel="license noopener"
-          >
-            <img
-              src="./cc-by.png"
-              alt="Creative Commons CC-BY 4.0"
-              loading="lazy"
-            />
-          </a>
+    <div class="doc-shell">
+      <a class="site-tag" href="../index.html" aria-label="luhrck.com (home)">luhrck.com</a>
+
+      <main class="doc">
+        <header class="doc__head">
+          <h1 class="doc__title">写真利用ガイドライン</h1>
+          <p class="doc__title-en" lang="en">Photo Usage Guidelines</p>
+          <div class="doc__tick" aria-hidden="true"></div>
+        </header>
+
+        <a
+          class="doc__license"
+          href="https://creativecommons.org/licenses/by/4.0/"
+          target="_blank"
+          rel="license noopener"
+        >
+          <img src="./cc-by.png" alt="" width="403" height="141" />
+          <span class="doc__license-text">CC BY 4.0</span>
+          <span class="doc__license-go" aria-hidden="true">↗</span>
+        </a>
+
+        <div class="doc__cols">
+          <section class="doc__lang" lang="ja" aria-labelledby="guideline-ja-label">
+            <p class="doc__label" id="guideline-ja-label">日本語</p>
+            <p class="doc__lead">
+              luhrck.comで配布される写真はCC-BY 4.0の元、クレジットを表記することで加工・複製・再配布が可能です。クレジットはSNSへのメンションでOKです。
+            </p>
+            <p>利用の際は必ず被写体のキャラクターを尊重するようにしてください。</p>
+
+            <h2 id="owners-ja" class="doc__sub">キャラクター &amp; オーナーの方へ</h2>
+            <p>ぜひ写真をご自身のアカウントでアップロードしてください、励みになります！</p>
+            <p>
+              撮影・現像・公開には細心の注意を払っていますが、万が一問題があった場合はメールなどでご連絡いただけますと幸いです。
+            </p>
+          </section>
+
+          <section class="doc__lang" lang="en" aria-labelledby="guideline-en-label">
+            <p class="doc__label" id="guideline-en-label">English</p>
+            <p class="doc__lead">
+              Photos distributed through luhrck.com are provided under CC BY 4.0. You may adapt, reproduce, and redistribute them when you credit the creator. Credit can be in the form of a mention on social media.
+            </p>
+            <p>Please make sure every use respects the characters portrayed in the images.</p>
+
+            <h2 id="owners-en" class="doc__sub">For Characters &amp; Owners</h2>
+            <p>Please feel free to post the photos on your own accounts—your support keeps me going!</p>
+            <p>
+              I take great care when shooting, developing, and publishing, but if anything concerns you, please reach out via email.
+            </p>
+          </section>
         </div>
-        <section
-          class="page__language-block"
-          lang="ja"
-          aria-labelledby="guideline-ja-heading"
-        >
-          <h2 id="guideline-ja-heading" class="page__title">写真利用ガイドライン</h2>
-          <p class="page__lead">
-            luhrck.comで配布される写真はCC-BY 4.0の元、クレジットを表記することで加工・複製・再配布が可能です。クレジットはSNSへのメンションでOKです。
-          </p>
-          <p>利用の際は必ず被写体のキャラクターを尊重するようにしてください。</p>
 
-          <h3 id="owners-ja" class="page__subtitle">キャラクター &amp; オーナーの方へ</h3>
-          <p>ぜひ写真をご自身のアカウントでアップロードしてください、励みになります！</p>
-          <p>
-            撮影・現像・公開には細心の注意を払っていますが、万が一問題があった場合はメールなどでご連絡いただけますと幸いです。
-          </p>
-
-          <p class="page__contact">
-            <a href="mailto:fid@luhrck.com">fid@luhrck.com</a>
-          </p>
-        </section>
-
-        <div class="page__divider" aria-hidden="true"></div>
-
-        <section
-          class="page__language-block"
-          lang="en"
-          aria-labelledby="guideline-en-heading"
-        >
-          <h2 id="guideline-en-heading" class="page__title">Photo Usage Guidelines</h2>
-          <p class="page__lead">
-            Photos distributed through luhrck.com are provided under CC BY 4.0. You may adapt, reproduce, and redistribute them when you credit the creator. Credit can be in the form of a mention on social media.
-          </p>
-          <p>Please make sure every use respects the characters portrayed in the images.</p>
-
-          <h3 id="owners-en" class="page__subtitle">For Characters &amp; Owners</h3>
-          <p>Please feel free to post the photos on your own accounts—your support keeps me going!</p>
-          <p>
-            I take great care when shooting, developing, and publishing, but if anything concerns you, please reach out via email.
-          </p>
-
-          <p class="page__contact">
-            <a href="mailto:fid@luhrck.com">fid@luhrck.com</a>
-          </p>
-        </section>
-      </article>
-    </main>
+        <footer class="doc__foot">
+          <ul class="hud__list doc__contact">
+            <li>
+              <a class="hud__row" href="mailto:fid@luhrck.com">
+                <span class="hud__key">Contact</span>
+                <span class="hud__val">fid@luhrck.com</span>
+                <span class="hud__go" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+          <a class="doc__back" href="../index.html">← luhrck.com</a>
+        </footer>
+      </main>
+    </div>
   </body>
 </html>
